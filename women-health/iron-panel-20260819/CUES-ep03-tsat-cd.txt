@@ -1,0 +1,30 @@
+# The Iron Panel, Transferrin Saturation. CLAUDE DESIGN rebuild, 2026-09-09.
+# CUES ARE FOR THE 70.1s MASTER, AT NATURAL SPEED. The 1.2x cut is made AFTER
+# the voice is laid on, by speeding video and audio together, so the voice is
+# sped up with the picture and sync is preserved exactly. Cory's call.
+# Script is VERBATIM what is on screen. Nothing shortened, nothing added.
+# Times measured by frame-differencing the narration band at 10fps.
+# PRONUNCIATION. Kore says "ferritin" as FARRITIN, with the wrong vowel. Cory
+# heard it as "serritin". The cue text therefore spells it ferr-i-tin, which is a
+# PRONUNCIATION HINT AND NOT A WORD CHANGE: the hyphens exist only for the TTS and
+# are never seen or spoken as hyphens. Verified by generating four spellings and
+# running whisper over each: "ferritin" and "FERR-uh-tin" both came back as
+# "Farritin"; "ferr-i-tin" and "ferri tin" both came back as "ferritin".
+# "transferrin" was tested the same way and the hyphenated form changed nothing,
+# so it is left spelled normally.
+#
+# LINE 8 IS CORY'S ORIGINAL WORDING, restored 2026-09-09 on his call. Claude
+# Design shortened it from 18 words to 11, which left 5.3 seconds of animation
+# running with no voice over it, against the brief's own rule that narration and
+# picture never run apart. The spoken line is therefore longer than the line on
+# screen for that one beat. That is deliberate.
+0.10  | Ever had an iron test and not had it explained to you?
+3.90  | I'm sure some of these look familiar in a blood panel, trying to answer the question. Am I iron deficient?
+10.80 | This is transferrin. It carries iron around the body through the circulation.
+16.50 | Each transferrin has two seats.
+19.30 | Iron cannot board its taxi as it is. It has to be in its ferric form, rather than its ferrous form.
+27.30 | There are a high number of these taxis in the blood, all moving, whether they have iron passengers or not.
+34.30 | Most of the seats are actually empty.
+38.10 | It is this ratio, the seats taken against all the seats there are, that is called transferrin saturation.
+47.70 | A low saturation points towards iron deficiency. But a normal one does not rule it out, which is why ferr-i-tin is measured too.
+57.40 | It reads how full the transport is, not how much iron you have stored.

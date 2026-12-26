@@ -1,0 +1,11 @@
+# ASH 2026 reel voiceover, Cory's wording 2026-10-01. Time = when each take starts in ASH 2026 Reel (3).mp4 (scene start + 0.4).
+# Laid one take per line from voiceover/lines/, natural speed, never as one take.
+0.40 | A S H 2026 is a real win for women.
+5.15 | The ferritin cut-off moves from 15 to 30.
+9.70 | But 50 is only a remark.
+13.41 | In nineteen sixty-eight, the W H O set cut-offs from people assumed healthy.
+19.52 | Ferritin was built the same way. Some of them were iron deficient.
+25.12 | Fifty is where the body starts absorbing more iron.
+29.95 | Also, the guideline left screening out of scope.
+33.95 | But a cut-off only helps the women who get tested.
+38.15 | A S H 2026 is a win. How big? As big as most social media content suggests? Or is it the absolute bare minimum, with women's health still under-represented in research?

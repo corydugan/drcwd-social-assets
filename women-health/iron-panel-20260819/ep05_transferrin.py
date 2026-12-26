@@ -62,10 +62,10 @@ def frame(f):
 
         a = B.seg(f, 29.6, 30.8) * out
         if a > 0:
-            d.line([(110, 1400), (110 + (S.W-220)*B.seg(f, 29.4, 30.4), 1400)],
+            d.line([(110, 1240), (110 + (S.W-220)*B.seg(f, 29.4, 30.4), 1240)],
                    fill=B.mix(B.RULE, a), width=4)
-            d.text((S.W/2, 1438), "One protein.",  font=B.SERIF(58), fill=B.mix(B.FG, a), anchor="ma")
-            d.text((S.W/2, 1510), "Three numbers.", font=B.SERIF(58), fill=B.mix(B.FG, a), anchor="ma")
+            d.text((S.W/2, 1278), "One protein.",  font=B.SERIF(58), fill=B.mix(B.FG, a), anchor="ma")
+            d.text((S.W/2, 1350), "Three numbers.", font=B.SERIF(58), fill=B.mix(B.FG, a), anchor="ma")
 
         S.narrate(d, f, [
             (2.6, 5.9, "Transferrin is the protein that carries iron through your blood."),

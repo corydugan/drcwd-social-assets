@@ -21,3 +21,11 @@ tmp/
 node_modules/
 dist/
 .cache/
+
+# Python cache, backups, raw audio takes, and local archives
+__pycache__/
+*.pyc
+*.bak
+*.wav
+Z_ARCHIVE/
+

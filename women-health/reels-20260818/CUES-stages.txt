@@ -1,0 +1,5 @@
+0.9 | Iron deficiency usually happens in stages, in this order.
+5.3 | First the stores run down. Ferritin falls.
+9.1 | Then less iron reaches the body. Transferrin saturation drops.
+14.0 | Only then does haemoglobin fall. That is anaemia.
+18.2 | Haemoglobin shows the last stage. Ferritin shows the first.

@@ -1,0 +1,16 @@
+# The Iron Panel, Transferrin Saturation. CLAUDE DESIGN rebuild, 2026-09-09.
+# THE SCRIPT IS VERBATIM WHAT IS ON SCREEN. Nothing is shortened, nothing added.
+# An earlier pass trimmed four lines to make them fit the 1.2x windows. That was
+# wrong: the words are Cory's to change, not mine. Overruns are reported instead.
+# Cue times measured by frame-differencing the narration band at 10fps on the
+# 70.1s master, then divided by 1.2 for the 1.2x cut, which runs 58.47s.
+0.08  | Ever had an iron test and not had it explained to you?
+3.25  | I'm sure some of these look familiar in a blood panel, trying to answer the question. Am I iron deficient?
+9.00  | This is transferrin. It carries iron around the body through the circulation.
+13.75 | Each transferrin has two seats.
+16.08 | Iron cannot board its taxi as it is. It has to be in its ferric form, rather than its ferrous form.
+22.75 | There are a high number of these taxis in the blood, all moving, whether they have iron passengers or not.
+28.58 | Most of the seats are actually empty.
+31.75 | The ratio of iron passengers to the total number of seats.
+39.75 | A low saturation points towards iron deficiency. But a normal one does not rule it out, which is why ferritin is measured too.
+47.83 | It reads how full the transport is, not how much iron you have stored.

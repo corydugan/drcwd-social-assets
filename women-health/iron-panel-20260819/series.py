@@ -47,19 +47,34 @@ def titlecard(d, f, num, title, sub, out=1.0):
         d.text((W/2, 466), sub, font=B.SANS(38), fill=B.mix(B.FG_SUBTLE, a), anchor="ma")
 
 
-def narrate(d, f, slots, out=1.0, y=1700):
-    """The running line at the foot of frame. slots: (start, end, text)
+# SAFE BOX, added 2026-09-09, and it is the same box bio.py uses.
+# TikTok crops about 80px off each side of a 9:16 video on a taller phone, then
+# draws a status bar and search field across the top, a button rail down the
+# right, and the username, caption, promo banner and progress bar across the
+# bottom. The bottom band is by far the largest.
+SAFE_X0, SAFE_X1 = 210, 870
+SAFE_Y0, SAFE_Y1 = 240, 1440
+SAFE_W = SAFE_X1 - SAFE_X0            # 660, and this is the cap on ANY centred element
+
+
+def narrate(d, f, slots, out=1.0, y=1330):
+    """The running line, low in frame but INSIDE the safe box. slots: (start, end, text)
+
+    y WAS 1700, which is 260px below the safe floor. Every episode put its spoken
+    line there and on TikTok it sat behind the username and the caption, every
+    time, in every episode. Changed 2026-09-09.
 
     It WRAPS. The reels wrapped their narration and the first cut of this kit did
     not, so a line one word too long was silently clipped at both edges of the
-    1080 frame instead of running to a second line."""
+    1080 frame instead of running to a second line. The wrap width is now the
+    SAFE BOX width, not the frame width, for the same reason."""
     fnt = B.SANS_M(40)
     for a0, b0, txt in slots:
         if a0 <= f/FPS < b0:
             al = min(B.smooth((f/FPS-a0)/0.5), B.smooth((b0-f/FPS)/0.5), 1.0) * out
             if al <= 0:
                 continue
-            lines = B.wrap(d, txt, fnt, W - 170)
+            lines = B.wrap(d, txt, fnt, SAFE_X1 - SAFE_X0)
             yy = y - 30 * (len(lines) - 1)
             for ln in lines:
                 d.text((W/2, yy), ln, font=fnt, fill=B.mix(B.FG_MUTED, al), anchor="ma")

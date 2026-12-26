@@ -65,10 +65,10 @@ def frame(f):
 
         a = B.seg(f, 28.6, 29.8) * out
         if a > 0:
-            d.line([(110, 1360), (110 + (S.W-220)*B.seg(f, 28.4, 29.4), 1360)],
+            d.line([(110, 1240), (110 + (S.W-220)*B.seg(f, 28.4, 29.4), 1240)],
                    fill=B.mix(B.RULE, a), width=4)
-            d.text((S.W/2, 1398), "The store runs down",     font=B.SERIF(58), fill=B.mix(B.FG, a), anchor="ma")
-            d.text((S.W/2, 1470), "long before the blood does.", font=B.SERIF(58), fill=B.mix(B.FG, a), anchor="ma")
+            d.text((S.W/2, 1278), "The store runs down",     font=B.SERIF(58), fill=B.mix(B.FG, a), anchor="ma")
+            d.text((S.W/2, 1350), "long before the blood does.", font=B.SERIF(58), fill=B.mix(B.FG, a), anchor="ma")
 
         S.narrate(d, f, [
             (2.6, 5.9, "Ferritin is the protein your body stores iron in."),

@@ -28,9 +28,29 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
 import math                                        # noqa: E402
 import build as B                                   # noqa: E402
 
-TRUCK_W, TRUCK_H = 170, 86
+# SAFE BOX, added 2026-09-09. TikTok scales a 9:16 video to fill a taller phone,
+# cropping about 80px off EACH side, and then draws its own button rail over the
+# right of what is left. Anything outside x 140..820 is either cropped away or
+# sits under a like button. The fleet used to span 110..970 and both ends were
+# lost on a real phone. Every horizontal in this module now stops at SAFE_X1.
+# The box is SYMMETRIC about the frame centre, 540. It has to be: the crop is
+# symmetric, so anything anchored at W/2 stays visually centred, and the right
+# limit of 820 is what the button rail leaves. Half width is therefore 280, so
+# ANY CENTRED ELEMENT IS AT MOST 560 PIXELS WIDE. That is the number to design to.
+SAFE_X0, SAFE_X1 = 210, 870
+SAFE_Y0, SAFE_Y1 = 240, 1440
+SAFE_W = SAFE_X1 - SAFE_X0            # 660, the cap on any centred element
+
+# Where 210 and 870 come from, measured off a real TikTok screenshot on a
+# 9:19.5 phone, 2026-09-09. The video is scaled to fill the height, so of the
+# 1080 frame only x 83 to 999 is on screen at all; 83px is cropped off each
+# side. The like/comment/save rail then covers video x 880 to 999. Left limit
+# is the crop plus a margin, right limit is the rail. Both are approximate,
+# read off a screenshot rather than from any TikTok specification.
+
+TRUCK_W, TRUCK_H = 150, 76
 ROW_Y = (700, 900)
-COL_X = (110, 340, 570, 800)
+COL_X = (210, 380, 550, 720)          # 4 x 150 + 3 x 20, right edge 870
 
 # the eight carriers, four to a row
 FLEET = [(x, y) for y in ROW_Y for x in COL_X]
@@ -43,7 +63,7 @@ FILL = [1, 0, 1, 0, 2, 0, 1, 0]
 def road(d, y, p, alpha=1.0):
     if p <= 0 or alpha <= 0.01:
         return
-    x0, x1 = COL_X[0] - 24, COL_X[-1] + TRUCK_W + 24
+    x0, x1 = SAFE_X0, SAFE_X1        # the road IS the safe width, no overhang
     d.line([(x0, y), (x0 + (x1 - x0) * min(p, 1.0), y)],
            fill=B.mix(B.RULE, alpha), width=4)
 
@@ -133,7 +153,7 @@ def hungry_cell(d, cx, cy, r, alpha=1.0, antennae=0, ant_a=1.0):
         d.ellipse([x1 - 7, y1 - 7, x1 + 7, y1 + 7], fill=B.mix(B.ACCENT, alpha * ant_a))
 
 
-def tickbar(d, y, n, filled, p=1.0, alpha=1.0, x0=110, x1=970, h=54):
+def tickbar(d, y, n, filled, p=1.0, alpha=1.0, x0=SAFE_X0, x1=SAFE_X1, h=54):
     """Every seat in the fleet, laid out in a line: taken ones solid, empty ones
     outlined. Episode 03 reads the share that is taken. Episode 04 grows n while
     filled stays put, which is what a rising binding capacity looks like."""
